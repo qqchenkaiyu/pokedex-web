@@ -101,6 +101,17 @@
   }
   // 有效种族值：攻击/特攻取较高者 + HP + 防御 + 特防 + 速度（= 总和 − 较低的攻击项）
   const effTotal = (it) => (it.total || 0) - Math.min(it.attack || 0, it.sp_attack || 0);
+  // 当前排序所依据的数值（用于在卡片上直观展示）
+  function sortStatInfo(it) {
+    switch (state.sort) {
+      case 'total_desc': case 'total_asc': return { label: '总和', value: it.total || 0 };
+      case 'effective_desc': return { label: '有效', value: effTotal(it) };
+      case 'attack_desc': return { label: '攻击', value: it.attack || 0 };
+      case 'speed_desc': return { label: '速度', value: it.speed || 0 };
+      case 'hp_desc': return { label: '体力', value: it.hp || 0 };
+      default: return null;
+    }
+  }
   const SORTERS = {
     id: (a, b) => a.id - b.id,
     id_desc: (a, b) => b.id - a.id,
@@ -321,6 +332,7 @@
     const t2 = typeInfo((types[1] && types[1].id) || (types[0] && types[0].id));
     const name = it.name_zh || it.name_en;
     const fav = isFav(it.id);
+    const stat = sortStatInfo(it);
     return `<article class="card" style="--tc1:${t1.color};--tc2:${t2.color};--d:${Math.min(i, 16)}">
       <button type="button" class="card-fav${fav ? ' is-active' : ''}" data-fav="${it.id}" data-name="${esc(name)}" aria-pressed="${fav}" aria-label="${fav ? '取消收藏' : '收藏'} ${esc(name)}">${ICON.heart}</button>
       <button type="button" class="card-main" data-open="${it.id}" aria-label="查看 ${esc(name)} 的详细资料">
@@ -330,6 +342,7 @@
         <span class="card-info">
           <span class="card-name">${esc(name)}</span>
           <span class="card-sub">${esc(it.name_en)}</span>
+          ${stat ? `<span class="card-stat"><i>${esc(stat.label)}</i><b>${stat.value}</b></span>` : ''}
           <span class="card-types">${types.map((t) => badgeHtml(t.id)).join('')}</span>
         </span>
       </button>

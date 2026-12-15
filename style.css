@@ -909,6 +909,29 @@ a {
   text-transform: capitalize;
 }
 
+.card-stat {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  margin-top: 3px;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.26);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card-stat i {
+  font-style: normal;
+  font-size: 10px;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.card-stat b {
+  font: 800 13px/1 var(--font-num);
+  color: #ffd76a;
+}
+
 .card-types {
   display: flex;
   flex-wrap: wrap;
