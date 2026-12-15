@@ -1,7 +1,7 @@
 /* 宝可梦图鉴 · Service Worker
    策略：应用外壳（HTML/CSS/JS/meta/列表）预缓存；详情与远程媒体运行时缓存，
    实现「看过的内容离线可复用」。改版本号为每次发布强制刷新缓存。 */
-const VERSION = 'v1';
+const VERSION = 'v2';
 const SHELL = `pk-web-shell-${VERSION}`;
 const DATA = `pk-web-data-${VERSION}`;
 const MEDIA = `pk-web-media-${VERSION}`;

@@ -22,7 +22,7 @@
   };
   const DC_FILTERS = [['all', '全部'], ['physical', '物理'], ['special', '特殊'], ['status', '变化']];
   const GEN_NAMES = { 1: '关都', 2: '城都', 3: '丰缘', 4: '神奥', 5: '合众', 6: '卡洛斯', 7: '阿罗拉', 8: '伽勒尔', 9: '帕底亚' };
-  const SORT_VALUES = ['id', 'id_desc', 'total_desc', 'total_asc', 'attack_desc', 'speed_desc', 'hp_desc', 'name'];
+  const SORT_VALUES = ['id', 'id_desc', 'total_desc', 'total_asc', 'effective_desc', 'attack_desc', 'speed_desc', 'hp_desc', 'name'];
   const PAGE_SIZE = 24;
   const FAV_KEY = 'pokedex.favs.v1';
   const PAGE_TITLE = '宝可梦图鉴 · Pokédex';
@@ -99,11 +99,14 @@
     listData = await res.json();
     return listData;
   }
+  // 有效种族值：攻击/特攻取较高者 + HP + 防御 + 特防 + 速度（= 总和 − 较低的攻击项）
+  const effTotal = (it) => (it.total || 0) - Math.min(it.attack || 0, it.sp_attack || 0);
   const SORTERS = {
     id: (a, b) => a.id - b.id,
     id_desc: (a, b) => b.id - a.id,
     total_desc: (a, b) => (b.total - a.total) || (a.id - b.id),
     total_asc: (a, b) => (a.total - b.total) || (a.id - b.id),
+    effective_desc: (a, b) => (effTotal(b) - effTotal(a)) || (a.id - b.id),
     hp_desc: (a, b) => (b.hp - a.hp) || (a.id - b.id),
     attack_desc: (a, b) => (b.attack - a.attack) || (a.id - b.id),
     speed_desc: (a, b) => (b.speed - a.speed) || (a.id - b.id),
